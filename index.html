@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form - Cardio AI Global Leadership Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1F4788;
+            --secondary-blue: #2E5A9D;
+            --light-blue: #4A7FB8;
+            --accent-red: #B85450;
+            --success-green: #2C5F2D;
+            --warning-yellow: #FFC107;
+            --background: #FFFFFF;
+            --page-bg: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --border: #DEE2E6;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--background);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .form-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--page-bg);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-green), var(--light-blue));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Form Content */
+        .form-content {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--page-bg);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-number {
+            background: var(--primary-blue);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .section-description {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .required {
+            color: var(--accent-red);
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(31, 71, 136, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .textarea-large {
+            min-height: 200px;
+        }
+
+        /* Character Counter */
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .char-counter.warning {
+            color: var(--warning-yellow);
+        }
+
+        .char-counter.exceeded {
+            color: var(--accent-red);
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 15px;
+            border: 2px dashed var(--border);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--page-bg);
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--primary-blue);
+            background: #E3F2FD;
+        }
+
+        .file-upload-label.has-file {
+            border-color: var(--success-green);
+            background: #E8F5E9;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--success-green);
+        }
+
+        /* Radio & Checkbox */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: var(--light-blue);
+            background: #F8F9FA;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .radio-option.selected,
+        .checkbox-option.selected {
+            border-color: var(--primary-blue);
+            background: #E3F2FD;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid var(--light-blue);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box.warning {
+            background: #FFF3E0;
+            border-left-color: var(--warning-yellow);
+        }
+
+        .info-box.success {
+            background: #E8F5E9;
+            border-left-color: var(--success-green);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(31, 71, 136, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-green);
+            color: white;
+            font-size: 1.2rem;
+            padding: 20px 50px;
+        }
+
+        .btn-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(44, 95, 45, 0.3);
+        }
+
+        /* Validation */
+        .error {
+            border-color: var(--accent-red) !important;
+        }
+
+        .error-message {
+            color: var(--accent-red);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Success Message */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            padding: 50px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Auto-save indicator */
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success-green);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .save-indicator.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .button-group,
+            .save-indicator,
+            .progress-container {
+                display: none;
+            }
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--light-blue);
+            margin-left: 5px;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="form-header">
+            <h1>🫀 Application Form</h1>
+            <p>Cardio AI Global Leadership Program</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">Cohort Starting March 2026</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Complete</div>
+        </div>
+
+        <!-- Form Content -->
+        <form id="applicationForm" class="form-content">
+            
+            <!-- Section 1: Personal Information -->
+            <div class="form-section" data-section="1">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    Personal Information
+                </h2>
+                <p class="section-description">Please provide your basic contact information.</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name <span class="required">*</span></label>
+                        <input type="text" name="firstName" required>
+                        <span class="error-message">Please enter your first name</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name <span class="required">*</span></label>
+                        <input type="text" name="lastName" required>
+                        <span class="error-message">Please enter your last name</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" name="email" required>
+                    <span class="error-message">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" name="phone" required>
+                        <span class="error-message">Please enter your phone number</span>
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn Profile URL</label>
+                        <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Country <span class="required">*</span></label>
+                        <select name="country" required>
+                            <option value="">Select Country</option>
+                            <option value="US">United States</option>
+                            <option value="CA">Canada</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="AU">Australia</option>
+                            <option value="DE">Germany</option>
+                            <option value="FR">France</option>
+                            <option value="JP">Japan</option>
+                            <option value="CN">China</option>
+                            <option value="IN">India</option>
+                            <option value="BR">Brazil</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                        <span class="error-message">Please select your country</span>
+                    </div>
+                    <div class="form-group">
+                        <label>City <span class="required">*</span></label>
+                        <input type="text" name="city" required>
+                        <span class="error-message">Please enter your city</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Professional Background -->
+            <div class="form-section" data-section="2">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    Professional Background
+                </h2>
+                <p class="section-description">Tell us about your current role and organization.</p>
+
+                <div class="form-group">
+                    <label>Current Organization <span class="required">*</span></label>
+                    <input type="text" name="organization" required>
+                    <span class="error-message">Please enter your organization name</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Title <span class="required">*</span></label>
+                    <input type="text" name="jobTitle" required>
+                    <span class="error-message">Please enter your job title</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Years of Professional Experience <span class="required">*</span></label>
+                        <select name="experience" required>
+                            <option value="">Select Range</option>
+                            <option value="10-15">10-15 years</option>
+                            <option value="15-20">15-20 years</option>
+                            <option value="20-25">20-25 years</option>
+                            <option value="25+">25+ years</option>
+                        </select>
+                        <span class="error-message">Please select your experience level</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Primary Role <span class="required">*</span></label>
+                        <select name="primaryRole" required>
+                            <option value="">Select Role</option>
+                            <option value="executive">Healthcare Executive</option>
+                            <option value="cardiologist">Cardiologist/Cardiac Surgeon</option>
+                            <option value="engineer">AI/ML Engineer</option>
+                            <option value="device">Medical Device Leader</option>
+                            <option value="it">Health IT Executive</option>
+                            <option value="entrepreneur">Entrepreneur</option>
+                            <option value="policy">Policy Maker/Regulator</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-message">Please select your primary role</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Brief Description of Current Responsibilities <span class="required">*</span></label>
+                    <textarea name="responsibilities" maxlength="500" required></textarea>
+                    <div class="char-counter">
+                        <span class="current-chars">0</span> / 500 characters
+                    </div>
+                    <span class="error-message">Please describe your current responsibilities</span>
+                </div>
+            </div>
+
+            <!-- Section 3: Educational Background -->
+            <div class="form-section" data-section="3">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    Educational Background
+                </h2>
+                <p class="section-description">Share your academic qualifications.</p>
+
+                <div class="form-group">
+                    <label>Highest Degree Earned <span class="required">*</span></label>
+                    <select name="highestDegree" required>
+                        <option value="">Select Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="md">MD/MBBS</option>
+                        <option value="phd">PhD</option>
+                        <option value="mba">MBA</option>
+                        <option value="other">Other Advanced Degree</option>
+                    </select>
+                    <span class="error-message">Please select your highest degree</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Field of Study <span class="required">*</span></label>
+                        <input type="text" name="fieldOfStudy" required>
+                        <span class="error-message">Please enter your field of study</span>
+                    </div>
+                    <div class="form-group">
+                        <label>University/Institution <span class="required">*</span></label>
+                        <input type="text" name="university" required>
+                        <span class="error-message">Please enter your university</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Certifications or Training</label>
+                    <textarea name="certifications" maxlength="300"></textarea>
+                    <div class="char-counter">
+                        <span class="current-chars">0</span> / 300 characters
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Application Essays -->
+            <div class="form-section" data-section="4">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    Application Essays
+                </h2>
+                <p class="section-description">Please answer the following three questions. Each response should be approximately 500 words.</p>
+
+                <div class="info-box warning">
+                    <strong>📝 Essay Guidelines:</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Target length: 500 words per essay</li>
+                        <li>Be specific and provide concrete examples</li>
+                        <li>Demonstrate your leadership experience and vision</li>
+                        <li>Show your understanding of cardiovascular AI opportunities</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label>Essay 1: Leadership & Innovation <span class="required">*</span>
+                        <span class="tooltip">ℹ️
+                            <span class="tooltiptext">Describe a specific innovation or transformation you've led in cardiovascular care or healthcare technology.</span>
+                        </span>
+                    </label>
+                    <p style="color: var(--text-light); margin-bottom: 10px; font-size: 0.95rem;">
+                        Describe a specific healthcare innovation or transformation initiative you have led. What was the challenge, your approach, and the outcomes? What did you learn about leading change in healthcare?
+                    </p>
+                    <textarea name="essay1" class="textarea-large" maxlength="4000" required></textarea>
+                    <div class="char-counter">
+                        <span class="current-chars">0</span> / 4000 characters (~500 words)
+                    </div>
+                    <span class="error-message">Please complete Essay 1</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Essay 2: AI Vision & Strategy <span class="required">*</span>
+                        <span class="tooltip">ℹ️
+                            <span class="tooltiptext">Articulate your vision for how AI will transform cardiovascular care and your role in making it happen.</span>
+                        </span>
+                    </label>
+                    <p style="color: var(--text-light); margin-bottom: 10px; font-size: 0.95rem;">
+                        How do you envision AI transforming cardiovascular care over the next 5-10 years? What specific opportunities or challenges do you see in your organization or region? How do you plan to contribute to this transformation?
+                    </p>
+                    <textarea name="essay2" class="textarea-large" maxlength="4000" required></textarea>
+                    <div class="char-counter">
+                        <span class="current-chars">0</span> / 4000 characters (~500 words)
+                    </div>
+                    <span class="error-message">Please complete Essay 2</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Essay 3: Program Goals & Impact <span class="required">*</span>
+                        <span class="tooltip">ℹ️
+                            <span class="tooltiptext">Explain what you hope to achieve through this program and how it aligns with your career goals.</span>
+                        </span>
+                    </label>
+                    <p style="color: var(--text-light); margin-bottom: 10px; font-size: 0.95rem;">
+                        Why are you applying to the Cardio AI Global Leadership Program now? What specific skills, knowledge, or network do you hope to gain? How will you apply what you learn to create impact in your organization or community?
+                    </p>
+                    <textarea name="essay3" class="textarea-large" maxlength="4000" required></textarea>
+                    <div class="char-counter">
+                        <span class="current-chars">0</span> / 4000 characters (~500 words)
+                    </div>
+                    <span class="error-message">Please complete Essay 3</span>
+                </div>
+            </div>
+
+            <!-- Section 5: Supporting Documents -->
+            <div class="form-section" data-section="5">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    Supporting Documents
+                </h2>
+                <p class="section-description">Please upload your resume/CV and optional video introduction.</p>
+
+                <div class="form-group">
+                    <label>Resume/CV <span class="required">*</span></label>
+                    <div class="info-box">
+                        <strong>Requirements:</strong> PDF format, maximum 3 pages, file size under 5MB
+                    </div>
+                    <div class="file-upload">
+                        <input type="file" id="resume" name="resume" accept=".pdf" required>
+                        <label for="resume" class="file-upload-label" id="resumeLabel">
+                            📄 Click to upload Resume/CV (PDF, max 3 pages)
+                            <div class="file-name" id="resumeName"></div>
+                        </label>
+                    </div>
+                    <span class="error-message">Please upload your resume/CV</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Video Introduction (Optional)
+                        <span class="tooltip">ℹ️
+                            <span class="tooltiptext">A 3-minute video introducing yourself and explaining why you're interested in the program. Unlisted YouTube or Vimeo link.</span>
+                        </span>
+                    </label>
+                    <div class="info-box">
+                        <strong>Optional but recommended:</strong> 3-minute video introduction. Upload to YouTube or Vimeo (unlisted) and provide the link.
+                    </div>
+                    <input type="url" name="videoUrl" placeholder="https://youtube.com/watch?v=... or https://vimeo.com/...">
+                </div>
+            </div>
+
+            <!-- Section 6: Professional References -->
+            <div class="form-section" data-section="6">
+                <h2 class="section-title">
+                    <span class="section-number">6</span>
+                    Professional References
+                </h2>
+                <p class="section-description">Please provide contact information for two professional references who can speak to your leadership capabilities and potential.</p>
+
+                <div class="info-box">
+                    <strong>Reference Guidelines:</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>References should be professional contacts (supervisors, colleagues, or collaborators)</li>
+                        <li>Not family members or personal friends</li>
+                        <li>References will be contacted after initial application review</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: var(--secondary-blue); margin: 30px 0 20px 0;">Reference 1</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" name="ref1Name" required>
+                        <span class="error-message">Please enter reference name</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Title/Position <span class="required">*</span></label>
+                        <input type="text" name="ref1Title" required>
+                        <span class="error-message">Please enter reference title</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Organization <span class="required">*</span></label>
+                        <input type="text" name="ref1Org" required>
+                        <span class="error-message">Please enter organization</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" name="ref1Email" required>
+                        <span class="error-message">Please enter valid email</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Relationship to You <span class="required">*</span></label>
+                    <input type="text" name="ref1Relationship" placeholder="e.g., Former supervisor, Current colleague" required>
+                    <span class="error-message">Please describe your relationship</span>
+                </div>
+
+                <h3 style="color: var(--secondary-blue); margin: 30px 0 20px 0;">Reference 2</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" name="ref2Name" required>
+                        <span class="error-message">Please enter reference name</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Title/Position <span class="required">*</span></label>
+                        <input type="text" name="ref2Title" required>
+                        <span class="error-message">Please enter reference title</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Organization <span class="required">*</span></label>
+                        <input type="text" name="ref2Org" required>
+                        <span class="error-message">Please enter organization</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" name="ref2Email" required>
+                        <span class="error-message">Please enter valid email</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Relationship to You <span class="required">*</span></label>
+                    <input type="text" name="ref2Relationship" placeholder="e.g., Project collaborator, Mentor" required>
+                    <span class="error-message">Please describe your relationship</span>
+                </div>
+            </div>
+
+            <!-- Section 7: Program Details -->
+            <div class="form-section" data-section="7">
+                <h2 class="section-title">
+                    <span class="section-number">7</span>
+                    Program Details & Financial Information
+                </h2>
+                <p class="section-description">Please indicate your payment preference and scholarship interest.</p>
+
+                <div class="form-group">
+                    <label>How did you hear about the program? <span class="required">*</span></label>
+                    <select name="referralSource" required>
+                        <option value="">Select Source</option>
+                        <option value="website">Program Website</option>
+                        <option value="colleague">Colleague Referral</option>
+                        <option value="linkedin">LinkedIn</option>
+                        <option value="conference">Conference/Event</option>
+                        <option value="email">Email Campaign</option>
+                        <option value="search">Online Search</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="error-message">Please select a referral source</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Payment Option <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="paymentOption" value="full" required>
+                            <span>
+                                <strong>Full Payment (5% discount)</strong><br>
+                                <small style="color: var(--text-light);">Pay $36,100 (save $1,900)</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="paymentOption" value="installment" required>
+                            <span>
+                                <strong>3 Installment Payments</strong><br>
+                                <small style="color: var(--text-light);">3 payments of $12,667 each</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="paymentOption" value="organization" required>
+                            <span>
+                                <strong>Organizational Payment</strong><br>
+                                <small style="color: var(--text-light);">Direct invoicing to organization</small>
+                            </span>
+                        </label>
+                    </div>
+                    <span class="error-message">Please select a payment option</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Are you interested in applying for a scholarship?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="scholarship[]" value="diversity">
+                            <span>
+                                <strong>Diversity Scholarship ($5,000)</strong><br>
+                                <small style="color: var(--text-light);">For underrepresented groups in healthcare AI</small>
+                            </span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="scholarship[]" value="early">
+                            <span>
+                                <strong>Early Application Scholarship ($3,000)</strong><br>
+                                <small style="color: var(--text-light);">Application submitted by January 15, 2026</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Comments or Questions</label>
+                    <textarea name="additionalComments" maxlength="500"></textarea>
+                    <div class="char-counter">
+                        <span class="current-chars">0</span> / 500 characters
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Acknowledgment & Signature -->
+            <div class="form-section" data-section="8">
+                <h2 class="section-title">
+                    <span class="section-number">8</span>
+                    Acknowledgment & Agreement
+                </h2>
+                <p class="section-description">Please review and agree to the following statements.</p>
+
+                <div class="info-box success">
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="agreement1" required>
+                            <span>I certify that all information provided in this application is true, accurate, and complete to the best of my knowledge. <span class="required">*</span></span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="agreement2" required>
+                            <span>I understand that my application will be reviewed by the admissions committee and that acceptance is not guaranteed. <span class="required">*</span></span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="agreement3" required>
+                            <span>I commit to full participation in the program if accepted, including online sessions and two in-person immersions in Boston. <span class="required">*</span></span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="agreement4" required>
+                            <span>I agree to the program's $38,000 tuition and understand the payment options and refund policy. <span class="required">*</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row" style="margin-top: 30px;">
+                    <div class="form-group">
+                        <label>Electronic Signature <span class="required">*</span></label>
+                        <input type="text" name="signature" placeholder="Type your full name" required>
+                        <span class="error-message">Please enter your full name as signature</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Date <span class="required">*</span></label>
+                        <input type="date" name="signatureDate" required>
+                        <span class="error-message">Please enter today's date</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" onclick="saveProgress()">
+                    💾 Save Progress
+                </button>
+                <button type="submit" class="btn btn-success">
+                    📨 Submit Application
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <h2 style="color: var(--success-green); margin-bottom: 15px;">Application Submitted!</h2>
+            <p style="margin-bottom: 20px;">Thank you for applying to the Cardio AI Global Leadership Program. We have received your application and will review it carefully.</p>
+            <p style="color: var(--text-light); margin-bottom: 30px;">You will receive a confirmation email shortly with next steps.</p>
+            <button class="btn btn-primary" onclick="window.location.href='Cardio_AI_Leadership_Program.html'">
+                Return to Program Home
+            </button>
+        </div>
+    </div>
+
+    <!-- Auto-save Indicator -->
+    <div class="save-indicator" id="saveIndicator">
+        <span>💾</span>
+        <span>Progress Saved</span>
+    </div>
+
+    <script>
+        // Character counter
+        document.querySelectorAll('textarea[maxlength]').forEach(textarea => {
+            const counter = textarea.nextElementSibling;
+            if (counter && counter.classList.contains('char-counter')) {
+                const currentSpan = counter.querySelector('.current-chars');
+                
+                textarea.addEventListener('input', function() {
+                    const length = this.value.length;
+                    const max = this.getAttribute('maxlength');
+                    currentSpan.textContent = length;
+                    
+                    // Color coding
+                    counter.classList.remove('warning', 'exceeded');
+                    if (length > max * 0.9) {
+                        counter.classList.add('warning');
+                    }
+                    if (length >= max) {
+                        counter.classList.add('exceeded');
+                    }
+                });
+            }
+        });
+
+        // Progress calculation
+        function updateProgress() {
+            const form = document.getElementById('applicationForm');
+            const requiredFields = form.querySelectorAll('[required]');
+            let filled = 0;
+
+            requiredFields.forEach(field => {
+                if (field.type === 'checkbox') {
+                    if (field.checked) filled++;
+                } else if (field.type === 'radio') {
+                    const name = field.getAttribute('name');
+                    if (form.querySelector(`input[name="${name}"]:checked`)) {
+                        // Count radio group only once
+                        if (!field.dataset.counted) {
+                            filled++;
+                            form.querySelectorAll(`input[name="${name}"]`).forEach(r => r.dataset.counted = 'true');
+                        }
+                    }
+                } else if (field.value.trim() !== '') {
+                    filled++;
+                }
+            });
+
+            // Reset counted attribute
+            form.querySelectorAll('input[type="radio"]').forEach(r => delete r.dataset.counted);
+
+            const percentage = Math.round((filled / requiredFields.length) * 100);
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '% Complete';
+        }
+
+        // Update progress on input
+        document.getElementById('applicationForm').addEventListener('input', updateProgress);
+        document.getElementById('applicationForm').addEventListener('change', updateProgress);
+
+        // File upload handling
+        document.getElementById('resume').addEventListener('change', function(e) {
+            const label = document.getElementById('resumeLabel');
+            const nameDiv = document.getElementById('resumeName');
+            const file = e.target.files[0];
+            
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be under 5MB');
+                    this.value = '';
+                    return;
+                }
+                label.classList.add('has-file');
+                nameDiv.textContent = '✓ ' + file.name;
+            } else {
+                label.classList.remove('has-file');
+                nameDiv.textContent = '';
+            }
+        });
+
+        // Radio button selection styling
+        document.querySelectorAll('.radio-option input').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const parent = this.closest('.radio-group');
+                parent.querySelectorAll('.radio-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                if (this.checked) {
+                    this.closest('.radio-option').classList.add('selected');
+                }
+            });
+        });
+
+        // Checkbox selection styling
+        document.querySelectorAll('.checkbox-option input').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.closest('.checkbox-option').classList.add('selected');
+                } else {
+                    this.closest('.checkbox-option').classList.remove('selected');
+                }
+            });
+        });
+
+        // Auto-save functionality
+        let saveTimeout;
+        document.getElementById('applicationForm').addEventListener('input', function() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                saveProgress();
+            }, 5000); // Auto-save after 5 seconds of no input
+        });
+
+        function saveProgress() {
+            const formData = new FormData(document.getElementById('applicationForm'));
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (!Array.isArray(data[key])) {
+                        data[key] = [data[key]];
+                    }
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            localStorage.setItem('cardioAI_application', JSON.stringify(data));
+            
+            // Show save indicator
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // Load saved progress
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('cardioAI_application');
+            if (saved) {
+                const data = JSON.parse(saved);
+                const form = document.getElementById('applicationForm');
+                
+                for (let key in data) {
+                    const field = form.querySelector(`[name="${key}"]`);
+                    if (field) {
+                        if (field.type === 'checkbox' || field.type === 'radio') {
+                            const values = Array.isArray(data[key]) ? data[key] : [data[key]];
+                            values.forEach(value => {
+                                const input = form.querySelector(`[name="${key}"][value="${value}"]`);
+                                if (input) {
+                                    input.checked = true;
+                                    if (input.type === 'radio') {
+                                        input.closest('.radio-option')?.classList.add('selected');
+                                    } else {
+                                        input.closest('.checkbox-option')?.classList.add('selected');
+                                    }
+                                }
+                            });
+                        } else {
+                            field.value = data[key];
+                        }
+                    }
+                }
+                
+                updateProgress();
+                console.log('Previous application progress loaded');
+            }
+            
+            // Set today's date
+            document.querySelector('[name="signatureDate"]').valueAsDate = new Date();
+        });
+
+        // Form validation and submission
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all required fields
+            let isValid = true;
+            const requiredFields = this.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                const errorMsg = field.parentElement.querySelector('.error-message');
+                
+                if (field.type === 'checkbox') {
+                    const name = field.getAttribute('name');
+                    const checkboxGroup = this.querySelectorAll(`[name="${name}"]`);
+                    let isChecked = Array.from(checkboxGroup).some(cb => cb.checked);
+                    
+                    if (!isChecked) {
+                        field.classList.add('error');
+                        if (errorMsg) errorMsg.classList.add('show');
+                        isValid = false;
+                    } else {
+                        field.classList.remove('error');
+                        if (errorMsg) errorMsg.classList.remove('show');
+                    }
+                } else if (field.type === 'radio') {
+                    const name = field.getAttribute('name');
+                    const isSelected = this.querySelector(`[name="${name}"]:checked`);
+                    
+                    if (!isSelected) {
+                        field.closest('.radio-group').classList.add('error');
+                        const parent = field.closest('.form-group');
+                        const errorMsg = parent.querySelector('.error-message');
+                        if (errorMsg) errorMsg.classList.add('show');
+                        isValid = false;
+                    }
+                } else if (field.value.trim() === '') {
+                    field.classList.add('error');
+                    if (errorMsg) errorMsg.classList.add('show');
+                    isValid = false;
+                } else {
+                    field.classList.remove('error');
+                    if (errorMsg) errorMsg.classList.remove('show');
+                }
+            });
+            
+            if (isValid) {
+                // Save one final time
+                saveProgress();
+                
+                // Show success modal
+                document.getElementById('successModal').classList.add('show');
+                
+                // In production, this would submit to server
+                console.log('Form submitted successfully');
+            } else {
+                // Scroll to first error
+                const firstError = this.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                alert('Please complete all required fields before submitting.');
+            }
+        });
+
+        // Remove error styling on input
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('input', function() {
+                this.classList.remove('error');
+                const errorMsg = this.parentElement.querySelector('.error-message');
+                if (errorMsg) errorMsg.classList.remove('show');
+            });
+        });
+
+        // Smooth scroll to sections
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('%c🫀 Cardio AI Application Form', 'color: #1F4788; font-size: 20px; font-weight: bold;');
+        console.log('%cYour progress is automatically saved every 5 seconds', 'color: #2E5A9D; font-size: 14px;');
+    </script>
+</body>
+</html>
